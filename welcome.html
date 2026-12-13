@@ -51,10 +51,15 @@ body {
 .d5 { top: 48%; left: 7%; font-size: 20px; animation-delay: 3s; }
 .d6 { top: 60%; right: 8%; font-size: 22px; animation-delay: 2s; }
 
+
+  
 .card {
     width: 90%;
     max-width: 450px;
     padding: 55px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     background: rgba(255,255,255,0.42);
     backdrop-filter: blur(20px);
@@ -65,20 +70,9 @@ body {
     animation: appear 1.2s ease;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(40px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 .heart {
     font-size: 65px;
-    animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-    50% {
-        transform: scale(1.2) rotate(15deg);
-    }
+    margin-bottom: 10px;
 }
 
 h1 {
@@ -91,6 +85,7 @@ h1 {
 p {
     color: #866d99;
     font-size: 16px;
+    margin-top: 5px;
 }
 
 button {
@@ -104,6 +99,7 @@ button {
     cursor: pointer;
     transition: 0.3s;
 }
+
 
 button:hover {
     transform: translateY(-4px);
