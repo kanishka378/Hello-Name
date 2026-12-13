@@ -2,84 +2,144 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Your Greeting 💗</title>
-    <style>
-        * { box-sizing: border-box; }
+<title>Your Greeting 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #fbc2eb, #c2e9fb);
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .card {
-            width: 90%;
-            max-width: 450px;
-            padding: 50px 25px;
-            text-align: center;
-            background: #ffffff80;
-            backdrop-filter: blur(15px);
-            border-radius: 28px;
-            box-shadow: 0 15px 40px #8060a030;
-            animation: appear 1s ease;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,
+        #ffd6ec, #e4d5ff, #d1f0ff, #ffe1ed);
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+}
 
-        h1 {
-            color: #754b91;
-            font-size: 35px;
-        }
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
-        p { color: #806a91; }
+.decoration {
+    position: absolute;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+}
 
-        .heart {
-            font-size: 65px;
-            animation: beat 1s infinite;
-        }
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-35px) rotate(15deg); }
+}
 
-        button {
-            padding: 13px 25px;
-            background: #b77ad8;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+.d1 { top: 10%; left: 12%; font-size: 35px; }
+.d2 { top: 20%; right: 15%; font-size: 25px; animation-delay: 1s; }
+.d3 { bottom: 15%; left: 18%; font-size: 30px; animation-delay: 2s; }
+.d4 { bottom: 12%; right: 12%; font-size: 38px; animation-delay: 1.5s; }
+.d5 { top: 48%; left: 7%; font-size: 20px; animation-delay: 3s; }
+.d6 { top: 60%; right: 8%; font-size: 22px; animation-delay: 2s; }
 
-        @keyframes beat {
-            50% { transform: scale(1.2); }
-        }
+.card {
+    width: 90%;
+    max-width: 450px;
+    padding: 55px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.42);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(150,100,180,0.18);
+    z-index: 2;
+    animation: appear 1.2s ease;
+}
 
-        @keyframes appear {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.18); }
+}
+
+h1 {
+    color: #80528f;
+    font-size: clamp(27px, 7vw, 38px);
+    margin: 20px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+p {
+    color: #866d99;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 13px 27px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#c68be0,#f19bc9);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #c68be055;
+}
+</style>
 </head>
 
 <body>
-    <div class="card">
-        <div class="heart">💗</div>
 
-        <h1 id="greeting">Hi!</h1>
+<div class="decoration d1">✦</div>
+<div class="decoration d2">♡</div>
+<div class="decoration d3">✧</div>
+<div class="decoration d4">💗</div>
+<div class="decoration d5">✨</div>
+<div class="decoration d6">🌸</div>
 
-        <p>It's lovely to meet you! ✨</p>
+<div class="card">
 
-        <button onclick="window.location.href='index.html'">
-            Go Back ↩
-        </button>
-    </div>
+    <div class="heart">💗</div>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const name = params.get("name");
+    <h1 id="greeting">Hi!</h1>
 
-        document.getElementById("greeting").textContent =
-            name ? "Hi, " + name + "! 💗" : "Hi, Friend! 💗";
-    </script>
+    <p>It's lovely to meet you! ✨</p>
+
+    <button onclick="window.location.href='index.html'">
+        Go Back ↩
+    </button>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+document.getElementById("greeting").textContent =
+    name ? "Hi, " + name + "! 💗" : "Hi, Friend! 💗";
+</script>
+
 </body>
 </html>
