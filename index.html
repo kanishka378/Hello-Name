@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello You!</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fbc2eb, #c2e9fb);
+        }
+
+        .card {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 30px;
+            text-align: center;
+            background: #ffffff80;
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            box-shadow: 0 15px 40px #8060a030;
+        }
+
+        h1 { color: #754b91; }
+
+        p { color: #806a91; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid white;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            margin: 15px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #b77ad8, #ed91c5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover { transform: translateY(-3px); }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div style="font-size:55px;">💌</div>
+        <h1>Hello You!</h1>
+        <p>A little hello, just for you.</p>
+
+        <form action="welcome.html" method="GET">
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name..."
+                required
+                maxlength="40"
+            >
+
+            <button type="submit">Say Hello ✨</button>
+        </form>
+    </div>
+</body>
+</html>
